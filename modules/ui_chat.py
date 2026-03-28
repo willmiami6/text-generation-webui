@@ -19,7 +19,8 @@ def create_ui():
 
     shared.gradio['Chat input'] = gr.State()
     shared.gradio['history'] = gr.State({'internal': [], 'visible': [], 'metadata': {}})
-    shared.gradio['display'] = gr.Headless(value={})
+    # oobabooga's Gradio fork provides gr.Headless; stock Gradio uses gr.JSON for the same payload.
+    shared.gradio['display'] = gr.JSON(value={}, visible=False, container=False)
 
     with gr.Tab('Chat', elem_id='chat-tab'):
         with gr.Row(elem_id='past-chats-row', elem_classes=['pretty_scrollbar']):

@@ -367,7 +367,7 @@ class LlamaServer:
             "--ubatch-size", str(shared.args.ubatch_size),
             "--port", str(self.port),
             "--no-webui",
-            "--flash-attn", "on",
+            "--flash-attn",
         ]
 
         if shared.args.ctx_size > 0:

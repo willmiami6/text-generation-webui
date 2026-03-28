@@ -73,7 +73,11 @@ def create_ui():
                             gr.Markdown('## Other options')
                             shared.gradio['do_sample'] = gr.Checkbox(value=shared.settings['do_sample'], label='do_sample')
                             shared.gradio['temperature_last'] = gr.Checkbox(value=shared.settings['temperature_last'], label='temperature_last', info='Moves temperature/dynamic temperature/quadratic sampling to the end of the sampler stack, ignoring their positions in "Sampler priority".')
-                            shared.gradio['sampler_priority'] = gr.DragDrop(value=shared.settings['sampler_priority'], label='Sampler priority', info='Parameter names separated by new lines or commas.', elem_classes=['add_scrollbar'])
+                            _sp = shared.settings['sampler_priority']
+                            if isinstance(_sp, list):
+                                _sp = '\n'.join(_sp)
+                            # oobabooga's Gradio fork provides gr.DragDrop; stock Gradio: edit order as lines of text.
+                            shared.gradio['sampler_priority'] = gr.Textbox(value=_sp, label='Sampler priority', lines=14, info='Parameter names separated by new lines or commas (top = first in stack).', elem_classes=['add_scrollbar'])
                             shared.gradio['dry_sequence_breakers'] = gr.Textbox(value=shared.settings['dry_sequence_breakers'], label='dry_sequence_breakers', info='Tokens across which sequence matching is not continued. Specified as a comma-separated list of quoted strings.')
 
                 with gr.Column():
