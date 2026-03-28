@@ -160,10 +160,14 @@ def create_interface():
         '<script src="file/js/morphdom/morphdom-umd.min.js"></script>',
         f'<link id="highlight-css" rel="stylesheet" href="file/css/highlightjs/{"github-dark" if shared.settings["dark_theme"] else "github"}.min.css">',
         '<script>hljs.addPlugin(new CopyButtonPlugin());</script>',
+        # Stock Gradio Blocks() does not accept dark_theme (oobabooga's fork did). Apply saved theme to body here.
+        '<script>(function(){function t(){if(!document.body)return;'
+        + ('document.body.classList.add("dark");' if shared.settings['dark_theme'] else 'document.body.classList.remove("dark");')
+        + '}if(document.body)t();else document.addEventListener("DOMContentLoaded",t);})();</script>',
         f'<script>{ui.global_scope_js}</script>',
     ])
 
-    with gr.Blocks(css=css, analytics_enabled=False, title=title, theme=ui.theme, head=head_html, dark_theme=shared.settings['dark_theme']) as shared.gradio['interface']:
+    with gr.Blocks(css=css, analytics_enabled=False, title=title, theme=ui.theme, head=head_html) as shared.gradio['interface']:
 
         # Interface state
         shared.gradio['interface_state'] = gr.State({k: None for k in shared.input_elements})
